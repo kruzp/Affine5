@@ -325,14 +325,18 @@ section{scroll-margin-top:80px}
 .est-out__lines li{padding:3px 0}
 .est-out__lines li::before{content:"✓ ";color:var(--sand);font-weight:700}
 .est-out__note{margin:12px 0 18px;font-family:var(--serif);font-style:italic;font-size:.98rem;opacity:.95}
-.est-mail label{display:block;font-weight:700;font-size:.92rem;margin-bottom:8px}
+.est-mail label{display:block;font-weight:600;font-size:.88rem;margin-bottom:8px;opacity:.95}
 .est-mail__row{display:flex;gap:8px}
 .est-mail input{flex:1;min-width:0;border:1.5px solid var(--cream);border-radius:999px;padding:12px 16px;font:inherit;font-size:.95rem;background:#FBF4E2;color:var(--black)}
-.est-mail .btn{background:var(--sand);border-color:var(--sand);color:var(--black);padding:12px 20px;font-size:16px}
+.est-mail .btn{background:transparent;border-color:var(--cream);color:var(--cream);padding:10px 18px;font-size:15px}
 .est-mail .btn:hover{background:var(--cream);border-color:var(--cream);color:var(--black)}
+.est-mail input{padding:10px 16px}
 .est-mail__msg{margin:8px 0 0;font-size:.9rem;color:#FFD9C2}
 .est-done{margin:0;padding:12px 14px;border-radius:10px;background:rgba(239,229,205,.14);font-weight:600}
-.est-out__preview{display:inline-block;margin-top:16px;color:var(--cream);font-weight:700;text-underline-offset:3px}
+.est-cta{display:flex;width:100%;background:var(--sand);border-color:var(--sand);color:var(--black);font-size:18px;padding:16px 22px}
+.est-cta:hover{background:var(--cream);border-color:var(--cream);color:var(--black)}
+.est-cta__sub{margin:8px 0 20px;text-align:center;font-size:.88rem;opacity:.9}
+.est-mail{padding-top:16px;border-top:1.5px dashed rgba(239,229,205,.35)}
 .est-out__talk{margin:10px 0 0;font-size:.9rem;opacity:.9}
 .est-out__talk a{color:var(--cream);font-weight:700}
 .est :focus-visible{outline-color:var(--sand)}

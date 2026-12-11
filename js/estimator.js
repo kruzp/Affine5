@@ -93,7 +93,16 @@
     btn.disabled = true; btn.textContent = "Sending…";
     fetch(ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } })
       .then(function (r) { if (!r.ok) throw 0; mail.innerHTML = '<p class="est-done">Sent. Kruz will follow up with your detailed estimate, usually the same day.</p>'; })
-      .catch(function () { btn.disabled = false; btn.textContent = "Send it"; msg.textContent = "That didn't send. Try again, or email affinewebstudios@gmail.com."; msg.hidden = false; });
+      .catch(function () { btn.disabled = false; btn.textContent = "Send"; msg.textContent = "That didn't send. Try again, or email affinewebstudios@gmail.com."; msg.hidden = false; });
+  });
+
+  // "Get my free preview" carries the estimate into the preview form
+  var pv = root.querySelector("[data-preview]");
+  if (pv) pv.addEventListener("click", function () {
+    var q = quote(), what = document.getElementById("f-what"), plan = document.getElementById("f-plan");
+    if (plan) { var c = q.care.id === "none" ? "I'll run it myself" : q.care.name; Array.prototype.forEach.call(plan.options, function (o) { if (o.text === c) plan.value = o.value || o.text; }); }
+    if (what && !what.value) what.placeholder = "For example: tree trimming and removal, mostly homes. (Your estimate: " + q.text + ")";
+    setTimeout(function () { var n = document.getElementById("f-name"); if (n) n.focus({ preventScroll: true }); }, 500);
   });
 
   draw();
