@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261211">
+<link rel="stylesheet" href="css/styles.css?v=20261211b">
 <script>
 /* Light/dark switch. Follows the device setting until the visitor picks one, then remembers it. */
 (function(){
@@ -75,8 +75,8 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#how">How it works</a>
-      <a href="#plans">Pricing</a>
       <a href="#work">Work</a>
+      <a href="#plans">Pricing</a>
       <a href="#questions">Questions</a>
       <div class="theme-switch" role="radiogroup" aria-label="Color theme" data-on="light">
         <button type="button" role="radio" aria-checked="true" data-theme-set="light" aria-label="Light">
@@ -87,7 +87,7 @@
         </button>
         <span class="thumb" aria-hidden="true"></span>
       </div>
-      <a class="btn" href="#start"><span class="long">Get my free preview</span><span class="short">Free preview</span></a>
+      <a class="btn" href="#plans"><span class="long">Get my free preview</span><span class="short">Free preview</span></a>
     </nav>
   </div>
 </header>
@@ -101,7 +101,7 @@
         <h1 class="d" id="hero-title">We build your website first. You pay only if you love it.</h1>
         <p class="lede">Affine designs websites for local service businesses. Answer a few questions, see your finished site in 1 to 3 days, and go live the same week.</p>
         <div class="hero-actions">
-          <a class="btn" href="#start">Get my free preview</a>
+          <a class="btn" href="#plans">Get my free preview</a>
           <a class="textlink" href="#how">How it works</a>
         </div>
         <p class="hero-price"><strong>Preview is free.</strong> Most sites land between $500 and $4,000, sized to what you need. <a href="#plans">See your price in a minute.</a></p>
@@ -311,6 +311,65 @@
     </div>
   </section>
 
+  <!-- WORK -->
+  <section class="band" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="d" id="work-title">Sites we've built</h2>
+        <p class="lede">Two recent projects. Flowstate Aerial is live on its own domain. Lane & Jaxon is finished and ready to launch.</p>
+      </div>
+
+      <div class="work">
+        <article class="project">
+          <div class="cover c-teal" role="img" aria-label="Cover illustration: a box moves from one square to another.">
+            <div class="cover-top"><span class="roundel">A</span><span class="series">Affine</span></div>
+            <div class="art" aria-hidden="true">
+              <svg viewBox="0 0 200 170">
+                <rect x="28" y="62" width="52" height="52" fill="none" stroke="#EFE5CD" stroke-width="2" stroke-dasharray="5 4"/>
+                <rect x="128" y="70" width="52" height="52" fill="url(#dots)"/>
+                <g class="mis"><rect x="120" y="62" width="52" height="52" fill="#D8B86A"/></g>
+                <rect x="120" y="62" width="52" height="52" fill="none" stroke="#1F1D1A" stroke-width="2.5"/>
+                <path d="M120 88h52M146 62v10" stroke="#1F1D1A" stroke-width="2"/>
+                <path d="M86 88H112" stroke="#EFE5CD" stroke-width="2.5" marker-end="url(#ah-cream)"/>
+                <path d="M16 124H184" stroke="#EFE5CD" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3>Lane &amp; Jaxon</h3>
+            <p class="sub">a moving company</p>
+          </div>
+          <div class="info">
+            <h3 class="d">Lane &amp; Jaxon Moving Co.</h3>
+            <p class="kind">A website for a local moving company</p>
+            <p>Built to make the business look established and to turn visitors into quote requests, with clear services and an easy way to get in touch.</p>
+            <a class="textlink" href="https://kruzp.github.io/LaneAndJaxonMovingCo/" target="_blank" rel="noopener">Visit the Lane &amp; Jaxon site</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="cover c-sea" role="img" aria-label="Cover illustration: a drone flies back and forth over a map grid.">
+            <div class="cover-top"><span class="roundel">B</span><span class="series">Affine</span></div>
+            <div class="art" aria-hidden="true">
+              <svg viewBox="0 0 200 170">
+                <path stroke="#EFE5CD" stroke-width="1" opacity=".6" d="M30 26V150M50 26V150M70 26V150M90 26V150M110 26V150M130 26V150M150 26V150M170 26V150M30 26H170M30 46H170M30 66H170M30 86H170M30 106H170M30 126H170M30 146H170"/>
+                <g class="mis"><path d="M30 36H170V56H30V76H170V96H30V116H170" fill="none" stroke="#D8B86A" stroke-width="4"/></g>
+                <circle cx="170" cy="116" r="9" fill="#2E6E6B" stroke="#1F1D1A" stroke-width="2.5"/>
+                <path d="M170 116h-7M170 116h7M170 116v-7M170 116v7" stroke="#1F1D1A" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h3>Flowstate Aerial</h3>
+            <p class="sub">volumetric measurement and photogrammetry</p>
+          </div>
+          <div class="info">
+            <h3 class="d">Flowstate Aerial</h3>
+            <p class="kind">A website for a drone survey company</p>
+            <p>Built based on a pipeline I developed at Iowa State. The model takes images and turns them into volumetric measurements.</p>
+            <a class="textlink" href="https://flowstateaerial.com/" target="_blank" rel="noopener">Visit the Flowstate Aerial site</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- PLANS -->
   <section class="band" id="plans" aria-labelledby="plans-title">
     <div class="wrap">
@@ -418,65 +477,6 @@
     </div>
   </section>
 
-  <!-- WORK -->
-  <section class="band" id="work" aria-labelledby="work-title">
-    <div class="wrap">
-      <div class="head">
-        <h2 class="d" id="work-title">Sites we've built</h2>
-        <p class="lede">Two recent projects. Flowstate Aerial is live on its own domain. Lane & Jaxon is finished and ready to launch.</p>
-      </div>
-
-      <div class="work">
-        <article class="project">
-          <div class="cover c-teal" role="img" aria-label="Cover illustration: a box moves from one square to another.">
-            <div class="cover-top"><span class="roundel">A</span><span class="series">Affine</span></div>
-            <div class="art" aria-hidden="true">
-              <svg viewBox="0 0 200 170">
-                <rect x="28" y="62" width="52" height="52" fill="none" stroke="#EFE5CD" stroke-width="2" stroke-dasharray="5 4"/>
-                <rect x="128" y="70" width="52" height="52" fill="url(#dots)"/>
-                <g class="mis"><rect x="120" y="62" width="52" height="52" fill="#D8B86A"/></g>
-                <rect x="120" y="62" width="52" height="52" fill="none" stroke="#1F1D1A" stroke-width="2.5"/>
-                <path d="M120 88h52M146 62v10" stroke="#1F1D1A" stroke-width="2"/>
-                <path d="M86 88H112" stroke="#EFE5CD" stroke-width="2.5" marker-end="url(#ah-cream)"/>
-                <path d="M16 124H184" stroke="#EFE5CD" stroke-width="2"/>
-              </svg>
-            </div>
-            <h3>Lane &amp; Jaxon</h3>
-            <p class="sub">a moving company</p>
-          </div>
-          <div class="info">
-            <h3 class="d">Lane &amp; Jaxon Moving Co.</h3>
-            <p class="kind">A website for a local moving company</p>
-            <p>Built to make the business look established and to turn visitors into quote requests, with clear services and an easy way to get in touch.</p>
-            <a class="textlink" href="https://kruzp.github.io/LaneAndJaxonMovingCo/" target="_blank" rel="noopener">Visit the Lane &amp; Jaxon site</a>
-          </div>
-        </article>
-
-        <article class="project">
-          <div class="cover c-sea" role="img" aria-label="Cover illustration: a drone flies back and forth over a map grid.">
-            <div class="cover-top"><span class="roundel">B</span><span class="series">Affine</span></div>
-            <div class="art" aria-hidden="true">
-              <svg viewBox="0 0 200 170">
-                <path stroke="#EFE5CD" stroke-width="1" opacity=".6" d="M30 26V150M50 26V150M70 26V150M90 26V150M110 26V150M130 26V150M150 26V150M170 26V150M30 26H170M30 46H170M30 66H170M30 86H170M30 106H170M30 126H170M30 146H170"/>
-                <g class="mis"><path d="M30 36H170V56H30V76H170V96H30V116H170" fill="none" stroke="#D8B86A" stroke-width="4"/></g>
-                <circle cx="170" cy="116" r="9" fill="#2E6E6B" stroke="#1F1D1A" stroke-width="2.5"/>
-                <path d="M170 116h-7M170 116h7M170 116v-7M170 116v7" stroke="#1F1D1A" stroke-width="1.5"/>
-              </svg>
-            </div>
-            <h3>Flowstate Aerial</h3>
-            <p class="sub">volumetric measurement and photogrammetry</p>
-          </div>
-          <div class="info">
-            <h3 class="d">Flowstate Aerial</h3>
-            <p class="kind">A website for a drone survey company</p>
-            <p>Built based on a pipeline I developed at Iowa State. The model takes images and turns them into volumetric measurements.</p>
-            <a class="textlink" href="https://flowstateaerial.com/" target="_blank" rel="noopener">Visit the Flowstate Aerial site</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- ABOUT -->
   <section class="band" id="about" aria-labelledby="about-title">
     <div class="wrap about">
@@ -527,59 +527,6 @@
     </div>
   </section>
 
-  <!-- START -->
-  <section class="start" id="start" aria-labelledby="start-title">
-    <div class="band wrap">
-      <div class="head">
-        <h2 class="d" id="start-title">Get your free preview</h2>
-        <p class="lede" id="start-lede">Answer these and we'll start building. No payment and no card needed. <a href="#plans">Want a price first? Build your estimate.</a></p>
-      </div>
-
-      <form class="form" id="preview-form" action="https://formspree.io/f/xqppnnzb" method="POST" novalidate>
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <div class="field">
-          <label for="f-name">Your name</label>
-          <input id="f-name" name="name" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="f-biz">Business name</label>
-          <input id="f-biz" name="business" autocomplete="organization" required>
-        </div>
-        <div class="field full">
-          <label for="f-what">What does your business do?</label>
-          <textarea id="f-what" name="what" placeholder="For example: tree trimming and removal, mostly homes"></textarea>
-        </div>
-        <div class="field">
-          <label for="f-town">Town or area you serve</label>
-          <input id="f-town" name="town">
-        </div>
-        <div class="field">
-          <label for="f-site">Current website <span class="hint">(if you have one)</span></label>
-          <input id="f-site" name="site" inputmode="url">
-        </div>
-        <div class="field">
-          <label for="f-contact">Best phone or email to reach you</label>
-          <input id="f-contact" name="contact" autocomplete="email" required>
-        </div>
-        <div class="field">
-          <label for="f-plan">Care after launch <span class="hint">(optional)</span></label>
-          <select id="f-plan" name="plan">
-            <option value="">Not sure yet</option>
-            <option>I'll run it myself</option>
-            <option>Starter</option>
-            <option>Professional</option>
-            <option>Complete</option>
-          </select>
-        </div>
-        <input type="hidden" id="f-estimate" name="estimate">
-        <p class="form-error" id="form-error" role="alert" hidden></p>
-        <div class="form-foot">
-          <button class="btn" type="submit">Send my answers</button>
-          <p class="form-note">No payment and no card. We'll reply within one business day.</p>
-        </div>
-      </form>
-    </div>
-  </section>
 </main>
 
 <footer class="foot">
@@ -595,7 +542,7 @@
   </div>
 </footer>
 
-<script src="js/estimator.js?v=20261211" defer></script>
-<script src="js/main.js?v=20261211" defer></script>
+<script src="js/estimator.js?v=20261211b" defer></script>
+<script src="js/main.js?v=20261211b" defer></script>
 </body>
 </html>

@@ -7,6 +7,7 @@
   var form = document.getElementById('preview-form');
   var planSel = document.getElementById('f-plan');
   var err = document.getElementById('form-error');
+  if (!form) return; // preview requests now go through the estimator (js/estimator.js)
 
   // plan buttons carry the choice into the form
   document.querySelectorAll('[data-plan]').forEach(function(b){
