@@ -46,6 +46,9 @@
         var p = document.createElement('p'); p.textContent = "We'll start on your preview and reply within one business day.";
         done.append(h, p);
         form.replaceWith(done);
+        var title = document.getElementById('start-title'), lede = document.getElementById('start-lede');
+        if (title) title.textContent = "You're on the list.";
+        if (lede) lede.textContent = 'Kruz will start your free preview and reply within one business day.';
         done.setAttribute('tabindex', '-1'); done.focus();
       })
       .catch(function(){

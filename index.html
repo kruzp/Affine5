@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=20261211">
 <script>
 /* Light/dark switch. Follows the device setting until the visitor picks one, then remembers it. */
 (function(){
@@ -360,23 +360,58 @@
               <div class="eopts eopts--2" data-care></div>
             </fieldset>
           </div>
-          <aside class="est-out" aria-live="polite">
-            <p class="est-out__k">A site like yours usually costs</p>
-            <p class="est-out__range" data-range></p>
-            <p class="est-out__care" data-care-text></p>
-            <ul class="est-out__lines" data-lines></ul>
-            <p class="est-out__note" data-note></p>
-            <a class="btn est-cta" href="#start" data-preview>Get my free preview</a>
-            <p class="est-cta__sub">Your estimate comes with it. No payment, no card.</p>
-            <form class="est-mail" data-mail novalidate>
-              <label for="est-email">Not ready? Email me this estimate</label>
-              <div class="est-mail__row">
-                <input id="est-email" type="email" name="email" autocomplete="email" placeholder="you@business.com">
-                <button class="btn" type="submit">Send</button>
+          <aside class="est-out">
+            <div data-view="estimate" aria-live="polite">
+              <p class="est-out__k">A site like yours usually costs</p>
+              <p class="est-out__range" data-range></p>
+              <p class="est-out__care" data-care-text></p>
+              <ul class="est-out__lines" data-lines></ul>
+              <p class="est-out__note" data-note></p>
+              <button class="btn est-cta" type="button" data-preview>Get my free preview</button>
+              <p class="est-cta__sub">Your estimate comes with it. No payment, no card.</p>
+              <form class="est-mail" data-mail novalidate>
+                <label for="est-email">Not ready? Email me this estimate</label>
+                <div class="est-mail__row">
+                  <input id="est-email" type="email" name="email" autocomplete="email" placeholder="you@business.com">
+                  <button class="btn" type="submit">Send</button>
+                </div>
+                <p class="est-mail__msg" data-mail-msg role="alert" hidden></p>
+              </form>
+              <p class="est-out__talk">Rather talk it through? Call or text Kruz at <a href="tel:+15152318183">515-231-8183</a>.</p>
+            </div>
+
+            <div data-view="preview" hidden>
+              <div class="est-sum">
+                <div class="est-sum__top"><span>Your estimate</span><button type="button" class="est-sum__edit" data-edit>Edit</button></div>
+                <p class="est-sum__range" data-sum-range></p>
+                <p class="est-sum__lines" data-sum-lines></p>
               </div>
-              <p class="est-mail__msg" data-mail-msg role="alert" hidden></p>
-            </form>
-            <p class="est-out__talk">Rather talk it through? Call or text Kruz at <a href="tel:+15152318183">515-231-8183</a>.</p>
+              <h3 class="est-pv__h" tabindex="-1">Now tell us about your business.</h3>
+              <p class="est-pv__sub">We'll build your free preview from this. Need to change something? Tap Edit and your estimate updates.</p>
+              <form class="est-pv" data-pv novalidate>
+                <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+                <label for="pv-name">Your name</label>
+                <input id="pv-name" name="name" autocomplete="name">
+                <label for="pv-biz">Business name</label>
+                <input id="pv-biz" name="business" autocomplete="organization">
+                <label for="pv-what">What does your business do?</label>
+                <textarea id="pv-what" name="what" rows="3" placeholder="For example: tree trimming and removal, mostly homes"></textarea>
+                <label for="pv-contact">Best phone or email to reach you</label>
+                <input id="pv-contact" name="contact" autocomplete="email">
+                <label for="pv-site">Current website <span>(if you have one)</span></label>
+                <input id="pv-site" name="site" inputmode="url">
+                <p class="est-pv__err" data-pv-err role="alert" hidden></p>
+                <button class="btn est-cta" type="submit">Send my answers</button>
+                <p class="est-cta__sub">No payment and no card. We'll reply within one business day.</p>
+              </form>
+            </div>
+
+            <div data-view="done" hidden>
+              <p class="est-out__k">You're on the list.</p>
+              <h3 class="est-done__h" tabindex="-1">We're starting your preview.</h3>
+              <p class="est-done__p" data-done-text></p>
+              <p class="est-out__talk">Questions before then? Call or text Kruz at <a href="tel:+15152318183">515-231-8183</a>.</p>
+            </div>
           </aside>
         </div>
       </div>
@@ -497,7 +532,7 @@
     <div class="band wrap">
       <div class="head">
         <h2 class="d" id="start-title">Get your free preview</h2>
-        <p class="lede">Answer these and we'll start building. No payment and no card needed.</p>
+        <p class="lede" id="start-lede">Answer these and we'll start building. No payment and no card needed. <a href="#plans">Want a price first? Build your estimate.</a></p>
       </div>
 
       <form class="form" id="preview-form" action="https://formspree.io/f/xqppnnzb" method="POST" novalidate>
@@ -560,7 +595,7 @@
   </div>
 </footer>
 
-<script src="js/estimator.js" defer></script>
-<script src="js/main.js" defer></script>
+<script src="js/estimator.js?v=20261211" defer></script>
+<script src="js/main.js?v=20261211" defer></script>
 </body>
 </html>

@@ -27,7 +27,7 @@
 
   var root = document.querySelector("[data-est]");
   if (!root) return;
-  var st = { size: "small", addons: {}, care: "starter" };
+  var st = { size: "small", addons: {}, care: "starter" }, touched = false;
 
   function money(n) { return "$" + n.toLocaleString("en-US"); }
   function r50(n) { return Math.round(n / 50) * 50; }
@@ -67,8 +67,12 @@
     root.querySelector("[data-note]").textContent = q.big
       ? "Bigger builds get a quick call first, so the number is right."
       : "Your final price is set after your free preview. No surprises.";
+    var summary = q.text + " · " + q.lines.join(", ") + " · " + q.careText;
     var hidden = document.getElementById("f-estimate");
-    if (hidden) hidden.value = q.text + " · " + q.lines.join(", ") + " · " + q.careText;
+    if (hidden && touched) hidden.value = summary;
+    var sr = root.querySelector("[data-sum-range]"), sl = root.querySelector("[data-sum-lines]");
+    if (sr) sr.textContent = q.text;
+    if (sl) sl.textContent = q.lines.join(" · ") + " · " + (q.care.per ? q.care.name + " care, $" + q.care.per + "/mo" : "No monthly care");
   }
 
   root.addEventListener("click", function (e) {
@@ -77,6 +81,7 @@
     if (t.dataset.s) st.size = t.dataset.s;
     if (t.dataset.c) st.care = t.dataset.c;
     if (t.dataset.a) st.addons[t.dataset.a] = !st.addons[t.dataset.a];
+    touched = true;
     draw();
   });
 
@@ -96,13 +101,57 @@
       .catch(function () { btn.disabled = false; btn.textContent = "Send"; msg.textContent = "That didn't send. Try again, or email affinewebstudios@gmail.com."; msg.hidden = false; });
   });
 
-  // "Get my free preview" carries the estimate into the preview form
-  var pv = root.querySelector("[data-preview]");
-  if (pv) pv.addEventListener("click", function () {
-    var q = quote(), what = document.getElementById("f-what"), plan = document.getElementById("f-plan");
-    if (plan) { var c = q.care.id === "none" ? "I'll run it myself" : q.care.name; Array.prototype.forEach.call(plan.options, function (o) { if (o.text === c) plan.value = o.value || o.text; }); }
-    if (what && !what.value) what.placeholder = "For example: tree trimming and removal, mostly homes. (Your estimate: " + q.text + ")";
-    setTimeout(function () { var n = document.getElementById("f-name"); if (n) n.focus({ preventScroll: true }); }, 500);
+  // Views inside the estimate panel: estimate -> preview form -> done
+  var out = root.querySelector(".est-out");
+  function show(name) {
+    out.querySelectorAll("[data-view]").forEach(function (v) { v.hidden = v.dataset.view !== name; });
+    out.dataset.state = name;
+    var r = out.getBoundingClientRect();
+    if (r.top < 70 || r.top > window.innerHeight * 0.6) {
+      out.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    }
+  }
+  root.querySelector("[data-preview]").addEventListener("click", function () {
+    touched = true; draw(); show("preview");
+    setTimeout(function () { var n = document.getElementById("pv-name"); if (n) n.focus({ preventScroll: true }); }, 350);
+  });
+  root.querySelector("[data-edit]").addEventListener("click", function () {
+    show("estimate");
+    var first = root.querySelector('[data-s][aria-pressed="true"]'); if (first) first.focus();
+  });
+
+  var pvForm = root.querySelector("[data-pv]");
+  pvForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = function (id) { return (document.getElementById(id).value || "").trim(); };
+    var err = root.querySelector("[data-pv-err]"), missing = [];
+    if (!v("pv-name")) missing.push("your name");
+    if (!v("pv-biz")) missing.push("your business name");
+    if (!v("pv-contact")) missing.push("a phone or email");
+    if (missing.length) {
+      err.textContent = "Add " + missing.join(", ").replace(/, ([^,]*)$/, " and $1") + " so we can reach you.";
+      err.hidden = false; return;
+    }
+    err.hidden = true;
+    var q = quote(), btn = pvForm.querySelector('button[type="submit"]'), data = new FormData(pvForm);
+    data.set("estimate", q.text); data.set("site_build", q.lines.join(", ")); data.set("care", q.careText);
+    data.set("plan", q.care.id === "none" ? "I'll run it myself" : q.care.name);
+    data.set("_subject", "Free preview: " + v("pv-biz") + " (" + q.text + ")");
+    if (/@/.test(v("pv-contact"))) data.set("_replyto", v("pv-contact"));
+    btn.disabled = true; btn.textContent = "Sending…";
+    fetch(ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } })
+      .then(function (r) {
+        if (!r.ok) throw 0;
+        root.querySelector("[data-done-text]").textContent = "Kruz will start on " + v("pv-biz") + "'s " + q.lines[0].toLowerCase() +
+          " and reply within one business day. Your estimate: " + q.text + ".";
+        root.querySelectorAll(".est-steps button").forEach(function (b) { b.disabled = true; });
+        show("done");
+        var h = root.querySelector(".est-done__h"); if (h) h.focus({ preventScroll: true });
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = "Send my answers";
+        err.textContent = "That didn't send. Please try again, or email affinewebstudios@gmail.com."; err.hidden = false;
+      });
   });
 
   draw();
